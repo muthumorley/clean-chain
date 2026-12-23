@@ -4,6 +4,20 @@ Proof-of-reality for waste shipments: check the paperwork against what really ha
 Hybrid build: **AWS** = intelligence layer (satellite + route processing, scoring),
 **Salesforce** = action layer (cases, evidence, inspector workflow, agent).
 
+> **Status: prototype.** Built for CASSINI Hackathon Ireland (Challenge 3). All shipment, tracker and paperwork data is **simulated**, and the risk-score weights are not calibrated on real cases. The score on slide 4 below is a made-up example, and the working demo scores differently.
+
+## Pitch
+
+![The problem: waste crime is big, profitable and hard to see](docs/images/01-problem.png)
+
+![The gap: DIWASS records what was declared, nobody checks what happened](docs/images/02-gap.png)
+
+![Step 1: verify the route](docs/images/03-route-check.png)
+
+![The result: one ranked list and an evidence pack](docs/images/04-result.png)
+
+Full deck: [docs/clean-chain-pitch.pdf](./docs/clean-chain-pitch.pdf)
+
 ## Run (Step 1, Python 3.10+)
 
     python -m cleanchain.cli            # ranked list with reasons
