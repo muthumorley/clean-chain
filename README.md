@@ -48,7 +48,7 @@ All shipment and satellite data in this step is **simulated**.
 |---|---|---|
 | 1 | Core: simulator, route check, explainable score (this folder) | local |
 | 2 | Salesforce data model: Shipment, Site, Finding + Case fields, permission sets, app, seed data ([`salesforce/`](./salesforce/), see its [README](./salesforce/README.md)) | Developer Edition org |
-| 3 | Real Sentinel-2 change detection via openEO ([`cleanchain/satellite.py`](./cleanchain/satellite.py)), math tested in [`change_detect.py`](./cleanchain/change_detect.py); validate on documented dump sites (see [satellite notes](./docs/satellite-notes.md)) | your machine / Copernicus Data Space |
+| 3 | Real Sentinel-2 change detection via openEO ([`cleanchain/satellite.py`](./cleanchain/satellite.py)), math tested in [`change_detect.py`](./cleanchain/change_detect.py); validate on documented dump sites (see [satellite notes](./docs/satellite-notes.md)) | local machine / Copernicus Data Space |
 | 4 | AWS: Lambda + Step Functions + S3 wrapping the core, budget alert on day one | AWS free tier |
 | 5 | Integration: AWS pushes scored findings to Salesforce (REST / Platform Event), Flow opens a Case | AWS + Salesforce |
 | 6 | LWC: ranked list + map + evidence pack | Salesforce |
