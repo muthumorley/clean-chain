@@ -4,7 +4,7 @@ from __future__ import annotations
 from datetime import datetime, timedelta
 
 from .geo import haversine_km, interpolate
-from .models import LatLon, RoutePoint, Shipment, SiteChange
+from .models import LatLon, Paperwork, RoutePoint, Shipment, SiteChange
 
 DUBLIN = LatLon(53.3498, -6.2603)
 ROTTERDAM = LatLon(51.9500, 4.1400)
@@ -82,4 +82,43 @@ def spoofed_truck() -> Shipment:
     s.track = [RoutePoint(p.t, p.pos, authenticated=(i % 3 != 0)) for i, p in enumerate(s.track)]
     s.paperwork_valid = False
     s.site_changes = [SiteChange("DEST", PLANT, 0.03)]
+    return s
+
+
+KATOWICE = LatLon(50.2649, 19.0238)
+LEIPZIG_PLANT = LatLon(51.3397, 12.3731)     # "recovery plant" named on the certificate
+LEIPZIG_ROUTE = [KATOWICE, LatLon(51.1079, 17.0385), LatLon(51.05, 13.74), LEIPZIG_PLANT]
+
+
+def poland_germany_paper_trip() -> Shipment:
+    """Modelled on the Dec 2026 Europol case: certificates say the load went from Poland to
+    a German plant, but the truck never left Poland and the plant has no intake record."""
+    dump = LatLon(50.40, 19.35)                       # remote site ~35 km from the origin
+    track = build_track([(KATOWICE, 0.0), (dump, 5.0), (KATOWICE, 0.5)],
+                        start=datetime(2026, 12, 3, 7, 0))
+    return Shipment(
+        shipment_id="TRUCK-PL-0001", waste_type="electronic waste", tonnes=22.0,
+        origin=KATOWICE, destination=LEIPZIG_PLANT, declared_route=LEIPZIG_ROUTE,
+        paperwork_valid=True, track=track,
+        site_changes=[SiteChange("DEST", LEIPZIG_PLANT, 0.02),
+                      SiteChange("REMOTE-01", dump, 0.70)],
+        paperwork=Paperwork(
+            consent_start=datetime(2026, 6, 1), consent_end=datetime(2026, 11, 30),
+            consented_tonnes_total=100.0, tonnes_already_shipped=95.0,
+            waste_code="20 01 35*", permitted_waste_codes=["15 01 02", "19 12 04"],
+            carrier_registered=True, delivered_claimed=True,
+            receipt_confirmed=False, broker_chain=[True, False, False],
+            facility_capacity_tonnes_year=5000.0, facility_declared_tonnes_year=20000.0))
+
+
+def clean_paperwork_truck() -> Shipment:
+    s = clean_truck()
+    s.shipment_id = "TRUCK-2209"
+    s.paperwork = Paperwork(
+        consent_start=datetime(2026, 6, 1), consent_end=datetime(2027, 5, 31),
+        consented_tonnes_total=500.0, tonnes_already_shipped=100.0,
+        waste_code="15 01 02", permitted_waste_codes=["15 01 02", "19 12 04"],
+        carrier_registered=True, delivered_claimed=True, receipt_confirmed=True,
+        receipt_tonnes=17.9, broker_chain=[True],
+        facility_capacity_tonnes_year=5000.0, facility_declared_tonnes_year=3200.0)
     return s

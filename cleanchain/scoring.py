@@ -9,6 +9,7 @@ from dataclasses import dataclass, field
 
 from .geo import haversine_km
 from .models import Shipment, SiteChange
+from .paper_rules import run_paper_rules
 from .route_check import RouteResult, check_route
 
 # weights sum to 1.0
@@ -43,6 +44,13 @@ class Finding:
 
 
 @dataclass
+class PaperFinding:
+    check: str
+    points: float
+    reason: str
+
+
+@dataclass
 class RiskReport:
     shipment_id: str
     score: float
@@ -50,6 +58,7 @@ class RiskReport:
     findings: list[Finding] = field(default_factory=list)
     flags: list[str] = field(default_factory=list)
     route: RouteResult | None = None
+    paper_findings: list[PaperFinding] = field(default_factory=list)
 
     def to_dict(self) -> dict:
         return {
@@ -62,6 +71,10 @@ class RiskReport:
                 for f in self.findings
             ],
             "flags": self.flags,
+            "paper_findings": [
+                {"check": f.check, "points": round(f.points, 1), "reason": f.reason}
+                for f in self.paper_findings
+            ],
         }
 
 
@@ -131,5 +144,9 @@ def score_shipment(s: Shipment) -> RiskReport:
         flags.append(f"{route.unauthenticated_share:.0%} of position fixes not authenticated "
                      f"(possible spoofing)")
 
+    paper = [PaperFinding(c, pts, why) for c, pts, why in run_paper_rules(s, route)]
+    score += sum(f.points for f in paper)
+    flags.extend(f"paperwork: {f.check}" for f in paper)
+
     score = min(100.0, score)
-    return RiskReport(s.shipment_id, score, _band(score), findings, flags, route)
+    return RiskReport(s.shipment_id, score, _band(score), findings, flags, route, paper)
