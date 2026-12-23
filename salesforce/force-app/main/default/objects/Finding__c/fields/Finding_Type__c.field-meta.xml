@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Finding_Type__c</fullName>
+    <label>Finding Type</label>
+    <description>Whether this finding comes from satellite/route scoring or paperwork scoring.</description>
+    <required>false</required>
+    <externalId>false</externalId>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Satellite/Route</fullName>
+                <default>false</default>
+                <label>Satellite/Route</label>
+            </value>
+            <value>
+                <fullName>Paperwork</fullName>
+                <default>false</default>
+                <label>Paperwork</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

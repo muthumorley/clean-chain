@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Site_Type__c</fullName>
+    <label>Site Type</label>
+    <description>Licensed plant or a site that is not on any permit</description>
+    <required>false</required>
+    <externalId>false</externalId>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Licensed Plant</fullName>
+                <default>true</default>
+                <label>Licensed Plant</label>
+            </value>
+            <value>
+                <fullName>Unlisted Site</fullName>
+                <default>false</default>
+                <label>Unlisted Site</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

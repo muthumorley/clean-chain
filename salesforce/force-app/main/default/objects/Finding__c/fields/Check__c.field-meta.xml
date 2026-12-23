@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Check__c</fullName>
+    <label>Check</label>
+    <description>Which rule produced this finding</description>
+    <required>false</required>
+    <externalId>false</externalId>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Unplanned Stop</fullName>
+                <default>false</default>
+                <label>Unplanned Stop</label>
+            </value>
+            <value>
+                <fullName>Route Deviation</fullName>
+                <default>false</default>
+                <label>Route Deviation</label>
+            </value>
+            <value>
+                <fullName>Destination No Change</fullName>
+                <default>false</default>
+                <label>Destination No Change</label>
+            </value>
+            <value>
+                <fullName>Unlisted Site Change</fullName>
+                <default>false</default>
+                <label>Unlisted Site Change</label>
+            </value>
+            <value>
+                <fullName>no_arrival</fullName>
+                <default>false</default>
+                <label>no_arrival</label>
+            </value>
+            <value>
+                <fullName>receipt_mismatch</fullName>
+                <default>false</default>
+                <label>receipt_mismatch</label>
+            </value>
+            <value>
+                <fullName>consent_window</fullName>
+                <default>false</default>
+                <label>consent_window</label>
+            </value>
+            <value>
+                <fullName>over_consent</fullName>
+                <default>false</default>
+                <label>over_consent</label>
+            </value>
+            <value>
+                <fullName>code_not_permitted</fullName>
+                <default>false</default>
+                <label>code_not_permitted</label>
+            </value>
+            <value>
+                <fullName>carrier_unregistered</fullName>
+                <default>false</default>
+                <label>carrier_unregistered</label>
+            </value>
+            <value>
+                <fullName>capacity_overrun</fullName>
+                <default>false</default>
+                <label>capacity_overrun</label>
+            </value>
+            <value>
+                <fullName>broker_chain</fullName>
+                <default>false</default>
+                <label>broker_chain</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

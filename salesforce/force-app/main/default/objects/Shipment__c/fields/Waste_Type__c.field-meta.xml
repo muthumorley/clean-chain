@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Waste_Type__c</fullName>
+    <label>Waste Type</label>
+    <description>Declared waste type</description>
+    <required>false</required>
+    <externalId>false</externalId>
+    <length>80</length>
+    <type>Text</type>
+</CustomField>

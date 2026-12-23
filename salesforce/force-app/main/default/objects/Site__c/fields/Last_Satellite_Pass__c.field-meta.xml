@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Last_Satellite_Pass__c</fullName>
+    <label>Last Satellite Pass</label>
+    <description>Acquisition time of the latest image used</description>
+    <required>false</required>
+    <externalId>false</externalId>
+    <type>DateTime</type>
+</CustomField>

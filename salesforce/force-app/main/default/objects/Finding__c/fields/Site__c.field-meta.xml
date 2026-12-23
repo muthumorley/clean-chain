@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Site__c</fullName>
+    <label>Site</label>
+    <description>Site this finding refers to, if any</description>
+    <required>false</required>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <externalId>false</externalId>
+    <referenceTo>Site__c</referenceTo>
+    <relationshipLabel>Findings</relationshipLabel>
+    <relationshipName>Findings</relationshipName>
+    <type>Lookup</type>
+</CustomField>

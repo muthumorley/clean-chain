@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Weight__c</fullName>
+    <label>Weight</label>
+    <description>Rule weight in the score, 0 to 1</description>
+    <required>false</required>
+    <externalId>false</externalId>
+    <precision>3</precision>
+    <scale>2</scale>
+    <type>Number</type>
+</CustomField>

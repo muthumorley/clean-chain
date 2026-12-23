@@ -1,0 +1,16 @@
+<template>
+    <lightning-card title="Shipment Route Map" icon-name="standard:location">
+        <template if:true={hasError}>
+            <div class="slds-p-around_medium slds-text-color_error">{emptyMessage}</div>
+        </template>
+        <template if:false={hasError}>
+            <template if:true={isEmpty}>
+                <div class="slds-p-around_medium slds-text-color_weak">{emptyMessage}</div>
+            </template>
+        </template>
+        <div class="map-container" lwc:dom="manual"></div>
+        <p class="slds-p-horizontal_small slds-p-bottom_small slds-text-body_small">
+            &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors
+        </p>
+    </lightning-card>
+</template>

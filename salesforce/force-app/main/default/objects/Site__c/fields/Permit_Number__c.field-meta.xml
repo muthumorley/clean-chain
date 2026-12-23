@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Permit_Number__c</fullName>
+    <label>Permit Number</label>
+    <description>Waste permit number, blank for unlisted sites</description>
+    <required>false</required>
+    <externalId>false</externalId>
+    <length>60</length>
+    <type>Text</type>
+</CustomField>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Latest_Change_Index__c</fullName>
+    <label>Latest Change Index</label>
+    <description>Satellite change score 0 (none) to 1 (strong): new pile or access track</description>
+    <required>false</required>
+    <externalId>false</externalId>
+    <precision>3</precision>
+    <scale>2</scale>
+    <type>Number</type>
+</CustomField>

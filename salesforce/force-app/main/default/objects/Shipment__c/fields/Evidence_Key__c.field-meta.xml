@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Evidence_Key__c</fullName>
+    <label>Evidence S3 Key</label>
+    <description>Object key for the latest evidence report, when S3 evidence storage is enabled.</description>
+    <externalId>false</externalId>
+    <length>1024</length>
+    <visibleLines>2</visibleLines>
+    <type>LongTextArea</type>
+</CustomField>
