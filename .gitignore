@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+.env
+*.pem
+*.key
+.sf/
+.sfdx/
+satellite_cache/
+node_modules/
+aws/cleanchain-lambda.zip
