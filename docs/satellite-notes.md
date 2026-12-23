@@ -14,6 +14,8 @@ How the index works (`cleanchain/change_detect.py`):
 All constants are placeholders until tuned on real sites.
 
 ## Run
+Run the following commands from the repository root.
+
 1. Create a free account at dataspace.copernicus.eu.
 2. `pip install -r requirements-satellite.txt`
 3. One site:
@@ -22,8 +24,9 @@ All constants are placeholders until tuned on real sites.
 4. The output includes an `sf data update record ...` command that stores the result on the Site in Salesforce.
 
 ## Validate before trusting it (the most important part)
-Edit `validation_sites.csv`: add 3 documented illegal dump or landfill sites (change expected) and 3 quiet control
-sites (no change expected), with the date windows around when the change happened. Run
+From the repository root, edit `validation_sites.csv`: add 3 documented illegal dump or
+landfill sites (change expected) and 3 quiet control sites (no change expected), with the
+date windows around when the change happened. Run
 `python -m cleanchain.satellite --csv validation_sites.csv` and compare `change_index` with `expected`.
 Then tune the constants at the top of `change_detect.py`.
 

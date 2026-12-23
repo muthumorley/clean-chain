@@ -4,21 +4,37 @@ Proof-of-reality for waste shipments: check the paperwork against what really ha
 Hybrid build: **AWS** = intelligence layer (satellite + route processing, scoring),
 **Salesforce** = action layer (cases, evidence, inspector workflow, agent).
 
-## Run (Step 1, no installs needed, Python 3.10+)
+## Run (Step 1, Python 3.10+)
 
     python -m cleanchain.cli            # ranked list with reasons
     python -m cleanchain.cli --json     # same, as JSON (the future API payload)
     python -m unittest discover -s tests -v
 
+The core CLI uses only the standard library. Satellite features and the full test suite need the dependencies in
+[`requirements-satellite.txt`](./requirements-satellite.txt):
+
+    python -m pip install -r requirements-satellite.txt
+
 All shipment and satellite data in this step is **simulated**.
+
+## Repository layout
+
+| Path | Purpose |
+|---|---|
+| [`cleanchain/`](./cleanchain/) | Python scoring, route checks, simulation, and satellite processing |
+| [`tests/`](./tests/) | Python unit tests |
+| [`docs/satellite-notes.md`](./docs/satellite-notes.md) | Step 3 satellite processing and validation notes |
+| [`validation_sites.csv`](./validation_sites.csv) | Input sites for satellite validation |
+| [`requirements-satellite.txt`](./requirements-satellite.txt) | Dependencies for satellite processing |
+| [`salesforce/`](./salesforce/) | Salesforce DX project and setup notes |
 
 ## Roadmap
 
 | Step | What | Where it runs |
 |---|---|---|
 | 1 | Core: simulator, route check, explainable score (this folder) | local |
-| 2 | Salesforce data model: Shipment, Site, Finding + Case fields, permission sets, app, seed data (`salesforce/`, see its README) | Developer Edition org |
-| 3 | Real Sentinel-2 change detection via openEO (`cleanchain/satellite.py`), math tested in `change_detect.py`; validate on documented dump sites (see STEP3.md) | your machine / Copernicus Data Space |
+| 2 | Salesforce data model: Shipment, Site, Finding + Case fields, permission sets, app, seed data ([`salesforce/`](./salesforce/), see its [README](./salesforce/README.md)) | Developer Edition org |
+| 3 | Real Sentinel-2 change detection via openEO ([`cleanchain/satellite.py`](./cleanchain/satellite.py)), math tested in [`change_detect.py`](./cleanchain/change_detect.py); validate on documented dump sites (see [satellite notes](./docs/satellite-notes.md)) | your machine / Copernicus Data Space |
 | 4 | AWS: Lambda + Step Functions + S3 wrapping the core, budget alert on day one | AWS free tier |
 | 5 | Integration: AWS pushes scored findings to Salesforce (REST / Platform Event), Flow opens a Case | AWS + Salesforce |
 | 6 | LWC: ranked list + map + evidence pack | Salesforce |
