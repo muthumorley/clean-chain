@@ -4,6 +4,10 @@
         <application>Clean_Chain</application>
         <visible>true</visible>
     </applicationVisibilities>
+    <classAccesses>
+        <apexClass>ExplainShipmentRiskAction</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
     <description>Authority inspectors: read all shipments, sites and findings; open and work cases.</description>
     <userPermissions>
         <enabled>true</enabled>
